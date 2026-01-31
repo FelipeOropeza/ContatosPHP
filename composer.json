@@ -1,16 +1,23 @@
 {
-    "name": "user/agenda-contatos",
-    "description": "Um projeto feito em PHP usando POO",
-    "autoload": {
-        "psr-4": {
-            "User\\AgendaContatos\\": "src/"
-        }
-    },
-    "authors": [
-        {
-            "name": "FelipeOropeza",
-            "email": "felipe2006.co@gmail.com"
-        }
-    ],
-    "require": {}
+  "name": "user/agenda-contatos",
+  "description": "Um projeto feito em PHP usando POO",
+  "autoload": {
+    "psr-4": {
+      "App\\": "app/"
+    }
+  },
+  "scripts": {
+    "start": "php -S localhost:4242 -t public"
+  },
+  "authors": [
+    {
+      "name": "FelipeOropeza",
+      "email": "felipe2006.co@gmail.com"
+    }
+  ],
+  "require": {
+    "slim/psr7": "^1.8",
+    "slim/slim": "^4.15",
+    "vlucas/phpdotenv": "^5.6"
+  }
 }
