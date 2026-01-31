@@ -1,0 +1,16 @@
+{
+    "name": "user/agenda-contatos",
+    "description": "Um projeto feito em PHP usando POO",
+    "autoload": {
+        "psr-4": {
+            "User\\AgendaContatos\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "FelipeOropeza",
+            "email": "felipe2006.co@gmail.com"
+        }
+    ],
+    "require": {}
+}
