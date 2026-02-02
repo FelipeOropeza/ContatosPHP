@@ -5,10 +5,10 @@ namespace App\Controller;
 use Psr\Http\Message\ServerRequestInterface as Request;
 use Psr\Http\Message\ResponseInterface as Response;
 
-class ContactController
+class ContactController extends Controller
 {
     public function index(Request $request, Response $response, $args)
     {
-       echo "ContactController index method called.";
+       parent::render('index', ['title' => 'Lista de Contatos']);
     }   
 }
