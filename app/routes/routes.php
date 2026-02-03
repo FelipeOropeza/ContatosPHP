@@ -11,4 +11,5 @@ return function (App $app) {
     });
 
     $app->get('/contatos', [ContactController::class, 'index']);
+    $app->post('/contatos', [ContactController::class, 'store']);
 };
