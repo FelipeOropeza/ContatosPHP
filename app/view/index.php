@@ -61,18 +61,20 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <tr>
-                            <td>1</td>
-                            <td>João Silva</td>
-                            <td>joao@email.com</td>
-                            <td>(11) 99999-9999</td>
-                        </tr>
-                        <tr>
-                            <td>2</td>
-                            <td>Maria Souza</td>
-                            <td>maria@email.com</td>
-                            <td>(11) 98888-8888</td>
-                        </tr>
+                        <?php if (empty($contatos)): ?>
+                            <tr>
+                                <td colspan="4" class="text-center">Nenhum contato encontrado.</td>
+                            </tr>
+                        <?php else: ?>
+                            <?php foreach ($contatos as $contact): ?>
+                                <tr>
+                                    <td><?= $contact->getId() ?></td>
+                                    <td><?= htmlspecialchars($contact->getNome()) ?></td>
+                                    <td><?= htmlspecialchars($contact->getEmail()) ?></td>
+                                    <td><?= htmlspecialchars($contact->getTelefone()) ?></td>
+                                </tr>
+                            <?php endforeach; ?>
+                        <?php endif; ?>
                     </tbody>
                 </table>
             </div>
