@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Controller;
 
 use Psr\Http\Message\ServerRequestInterface as Request;
@@ -7,16 +9,27 @@ use Psr\Http\Message\ResponseInterface as Response;
 use App\Repository\ContactRepository;
 use App\Model\Contact;
 
+/**
+ * Class ContactController
+ * Handles HTTP requests related to contacts.
+ */
 class ContactController extends Controller
 {
-    private $contactRepository;
-
-    public function __construct(ContactRepository $contactRepository)
+    /**
+     * @param ContactRepository $contactRepository
+     */
+    public function __construct(private ContactRepository $contactRepository)
     {
-        $this->contactRepository = $contactRepository;
     }
 
-    public function index(Request $request, Response $response, $args)
+    /**
+     * Renders the list of contacts.
+     * @param Request $request
+     * @param Response $response
+     * @param array $args
+     * @return Response
+     */
+    public function index(Request $request, Response $response, array $args): Response
     {
         $contatos = $this->contactRepository->findAll();
         $html = parent::render('index', [
@@ -28,7 +41,14 @@ class ContactController extends Controller
         return $response;
     }
 
-    public function store(Request $request, Response $response, $args)
+    /**
+     * Creates a new contact.
+     * @param Request $request
+     * @param Response $response
+     * @param array $args
+     * @return Response
+     */
+    public function store(Request $request, Response $response, array $args): Response
     {
         $data = $request->getParsedBody();
 

@@ -1,50 +1,95 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Model;
 
+/**
+ * Class Contact
+ * Represents a contact entity.
+ */
 class Contact
 {
-    private $id;
-    private $nome;
-    private $email;
-    private $telefone;
+    /**
+     * @var int|null The unique identifier of the contact.
+     */
+    private ?int $id = null;
 
-    public function getId()
+    /**
+     * @var string The name of the contact.
+     */
+    private string $nome;
+
+    /**
+     * @var string The email address of the contact.
+     */
+    private string $email;
+
+    /**
+     * @var string The phone number of the contact.
+     */
+    private string $telefone;
+
+    /**
+     * @return int|null
+     */
+    public function getId(): ?int
     {
         return $this->id;
     }
 
-    public function setId($id)
+    /**
+     * @param int $id
+     */
+    public function setId(int $id): void
     {
         $this->id = $id;
     }
 
-    public function getNome()
+    /**
+     * @return string
+     */
+    public function getNome(): string
     {
         return $this->nome;
     }
 
-    public function setNome($nome)
+    /**
+     * @param string $nome
+     */
+    public function setNome(string $nome): void
     {
         $this->nome = $nome;
     }
 
-    public function getEmail()
+    /**
+     * @return string
+     */
+    public function getEmail(): string
     {
         return $this->email;
     }
 
-    public function setEmail($email)
+    /**
+     * @param string $email
+     */
+    public function setEmail(string $email): void
     {
         $this->email = $email;
     }
 
-    public function getTelefone()
+    /**
+     * @return string
+     */
+    public function getTelefone(): string
     {
         return $this->telefone;
     }
 
-    public function setTelefone($telefone)
+    /**
+     * @param string $telefone
+     */
+    public function setTelefone(string $telefone): void
     {
         $this->telefone = $telefone;
     }

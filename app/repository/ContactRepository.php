@@ -1,27 +1,41 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Repository;
 
-use App\Database\Connection;
 use App\Model\Contact;
 use \PDO;
 
+/**
+ * Class ContactRepository
+ * Handles data access for Contact entities.
+ */
 class ContactRepository
 {
-    private $pdo;
-
-    public function __construct()
+    /**
+     * @param PDO $pdo The database connection.
+     */
+    public function __construct(private PDO $pdo)
     {
-        $this->pdo = Connection::getConnection();
     }
 
-    public function findAll()
+    /**
+     * Fetches all contacts from the database.
+     * @return Contact[]
+     */
+    public function findAll(): array
     {
         $stmt = $this->pdo->query("SELECT * FROM contatos");
         return $stmt->fetchAll(PDO::FETCH_CLASS, Contact::class);
     }
 
-    public function create(Contact $contact)
+    /**
+     * Creates a new contact in the database.
+     * @param Contact $contact The contact to create.
+     * @return bool True on success, false on failure.
+     */
+    public function create(Contact $contact): bool
     {
         $stmt = $this->pdo->prepare("INSERT INTO contatos (nome, email, telefone) VALUES (:nome, :email, :telefone)");
         $stmt->bindValue(':nome', $contact->getNome());
